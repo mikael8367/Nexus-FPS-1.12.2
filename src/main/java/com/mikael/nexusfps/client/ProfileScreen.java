@@ -12,18 +12,22 @@ public final class ProfileScreen extends GuiScreen {
     private String message = "Selecione um perfil ou restaure o anterior.";
     private int messageColor = 0xFFFFFF;
     private BackupStore store;
+    private FpsBackup fpsStore;
 
     public ProfileScreen(GuiScreen parent) { this.parent = parent; }
 
     @Override public void initGui() {
         store = new BackupStore(mc.mcDataDir.toPath().resolve("config").resolve("nexusfps-client-backup.properties"));
+        fpsStore = new FpsBackup(mc.mcDataDir.toPath().resolve("config").resolve("nexusfps-limit-backup.properties"));
         buttonList.clear();
-        int x = width / 2 - 100, y = height / 4 + 15;
+        int x = width / 2 - 100, y = 45;
         buttonList.add(new GuiButton(0, x, y, 200, 20, "Equilibrado"));
         buttonList.add(new GuiButton(1, x, y + 24, 200, 20, "Mais desempenho"));
         buttonList.add(new GuiButton(4, x, y + 48, 200, 20, "Memória mínima (2 chunks)"));
         buttonList.add(new GuiButton(2, x, y + 72, 200, 20, "Restaurar opções"));
-        buttonList.add(new GuiButton(3, x, y + 100, 200, 20, "Voltar"));
+        buttonList.add(new GuiButton(5, x, y + 96, 98, 20, "Liberar FPS"));
+        buttonList.add(new GuiButton(6, x + 102, y + 96, 98, 20, "Restaurar FPS"));
+        buttonList.add(new GuiButton(3, x, y + 120, 200, 20, "Voltar"));
         updateButtons();
     }
     private void updateButtons() {
@@ -31,7 +35,15 @@ public final class ProfileScreen extends GuiScreen {
         for (GuiButton button : buttonList) {
             if (button.id == 0 || button.id == 1 || button.id == 4) button.enabled = !backup;
             if (button.id == 2) button.enabled = backup;
+            if (button.id == 5) button.enabled = !fpsStore.exists();
+            if (button.id == 6) button.enabled = fpsStore.exists();
         }
+    }
+    private void applyFps(int limit, boolean vsync) {
+        GameSettings s = mc.gameSettings;
+        if (s.limitFramerate != limit) s.setOptionFloatValue(GameSettings.Options.FRAMERATE_LIMIT, limit);
+        if (s.enableVsync != vsync) s.setOptionValue(GameSettings.Options.ENABLE_VSYNC, 1);
+        s.saveOptions();
     }
     private GraphicsValues readSettings() {
         GameSettings s = mc.gameSettings;
@@ -64,6 +76,20 @@ public final class ProfileScreen extends GuiScreen {
                 applySettings(readSettings().restoreUnchanged(backup[0], backup[1]));
                 store.remove();
                 message = "Restaurado; alterações manuais foram preservadas.";
+            } else if (button.id == 5) {
+                GameSettings s = mc.gameSettings;
+                int max = Math.max(s.limitFramerate, (int) GameSettings.Options.FRAMERATE_LIMIT.getValueMax());
+                fpsStore.save(s.limitFramerate, s.enableVsync, max);
+                applyFps(max, false);
+                message = "FPS livre: pode aumentar calor e consumo.";
+            } else if (button.id == 6) {
+                FpsBackup.Data backup = fpsStore.load();
+                GameSettings s = mc.gameSettings;
+                int limit = backup.restoredLimit(s.limitFramerate);
+                boolean vsync = backup.restoredVsync(s.enableVsync);
+                applyFps(limit, vsync);
+                fpsStore.remove();
+                message = "FPS restaurado; mudanças manuais preservadas.";
             }
             messageColor = 0x88FF88;
         } catch (IOException | RuntimeException e) {

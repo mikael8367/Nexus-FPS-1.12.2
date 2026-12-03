@@ -39,6 +39,8 @@ public final class MipmapController {
                     backup.remove();
                 } catch (IOException e) {
                     com.mikael.nexusfps.NexusFPS.LOGGER.error("Não foi possível remover o backup de mipmap", e);
+                    if (completed != null) completed.finished(false);
+                    return;
                 }
                 if (completed != null) completed.finished(true);
             }

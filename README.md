@@ -1,5 +1,7 @@
 # Nexus FPS
 
+![Logo do Nexus FPS](src/main/resources/nexusfps.png)
+
 Base inicial de um mod para **Minecraft 1.12.2 com Forge 14.23.5.2860**.
 O projeto ainda não implementa otimizações nem promete aumento de FPS.
 

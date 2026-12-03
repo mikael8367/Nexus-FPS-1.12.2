@@ -5,6 +5,9 @@
     "description": "Base do mod Nexus FPS para Minecraft Forge 1.12.2.",
     "version": "${version}",
     "mcversion": "${mcversion}",
-    "authorList": ["Mikael"]
+    "authorList": [
+      "Mikael"
+    ],
+    "logoFile": "nexusfps.png"
   }
 ]

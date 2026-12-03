@@ -10,6 +10,15 @@ public final class ModPerformanceScreen extends GuiScreen {
     public ModPerformanceScreen(GuiScreen parent) { this.parent = parent; }
     @Override public void initGui() {
         buttonList.clear();
+        message = "Ambas as opções são visuais e opcionais.";
+        boolean mekFailed = MekanismMachineEffectsHandler.didSavedStateApplyFail();
+        boolean draconicFailed = DraconicShaderConfig.didSavedStateApplyFail();
+        if (mekFailed && draconicFailed)
+            message = "Mekanism e Draconic salvos, mas não aplicados.";
+        else if (mekFailed)
+            message = "Mekanism salvo, mas efeitos não aplicados.";
+        else if (draconicFailed)
+            message = "Draconic salvo, mas shaders não aplicados.";
         int x = width / 2 - 100, y = height / 2 - 36;
         GuiButton mek = new GuiButton(0, x, y, 200, 20, mekLabel());
         GuiButton de = new GuiButton(1, x, y + 26, 200, 20, deLabel());
@@ -18,7 +27,7 @@ public final class ModPerformanceScreen extends GuiScreen {
         buttonList.add(mek); buttonList.add(de);
         buttonList.add(new GuiButton(2, x, y + 52, 200, 20, "Voltar"));
     }
-    private String mekLabel() { return "Mekanism partículas: " + (MekanismMachineEffectsHandler.isEnabled() ? "reduzidas" : "normal"); }
+    private String mekLabel() { return "Mekanism visuais/luz: " + (MekanismMachineEffectsHandler.isEnabled() ? "reduzidos" : "normal"); }
     private String deLabel() { return "Draconic shaders: " + (DraconicShaderConfig.isEnabled() ? "desligados" : "restaurar no reinício"); }
     @Override protected void actionPerformed(GuiButton button) {
         if (!button.enabled) return;
@@ -32,7 +41,7 @@ public final class ModPerformanceScreen extends GuiScreen {
     @Override public void drawScreen(int x, int y, float ticks) {
         drawDefaultBackground();
         drawCenteredString(fontRenderer, "Desempenho de mods", width / 2, 20, 0x55FFFF);
-        drawCenteredString(fontRenderer, "Partículas e shaders podem ficar invisíveis.", width / 2, 34, 0xFFFFFF);
+        drawCenteredString(fontRenderer, "Visuais, iluminação e shaders podem ficar ocultos.", width / 2, 34, 0xFFFFFF);
         drawCenteredString(fontRenderer, message, width / 2, height - 25, 0xFFFFFF);
         super.drawScreen(x, y, ticks);
     }

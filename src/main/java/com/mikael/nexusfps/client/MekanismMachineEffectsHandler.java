@@ -12,6 +12,7 @@ public final class MekanismMachineEffectsHandler {
     private static final String MEKANISM_MOD_ID = "mekanism";
     private static final MekanismMachineEffectsOverride OVERRIDE = new MekanismMachineEffectsOverride();
     private static boolean attempted;
+    private static boolean savedStateApplyFailed;
 
     private MekanismMachineEffectsHandler() { }
 
@@ -21,10 +22,13 @@ public final class MekanismMachineEffectsHandler {
 
     public static boolean isEnabled() { return MekanismMachineEffectsConfig.isDisabled(); }
 
+    public static boolean didSavedStateApplyFail() { return savedStateApplyFailed; }
+
     public static boolean setEnabled(boolean enabled) {
         if (enabled && !isAvailable()) return false;
         if (!OVERRIDE.setDisabled(enabled)) return false;
         MekanismMachineEffectsConfig.setDisabled(enabled);
+        savedStateApplyFailed = false;
         attempted = enabled;
         return true;
     }
@@ -33,6 +37,7 @@ public final class MekanismMachineEffectsHandler {
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END || attempted) return;
         attempted = true;
-        if (MekanismMachineEffectsConfig.isDisabled() && isAvailable()) OVERRIDE.setDisabled(true);
+        boolean enabled = MekanismMachineEffectsConfig.isDisabled();
+        savedStateApplyFailed = enabled && (!isAvailable() || !OVERRIDE.setDisabled(true));
     }
 }

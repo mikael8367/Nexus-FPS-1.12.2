@@ -36,8 +36,52 @@ public class GraphicsValuesTest {
         assertTrue(restored.fancy); assertTrue(restored.shadows);
     }
 
+    @Test public void galaxyA12ProfileUsesLowCostVanillaOptionsAndRestoresExactly() {
+        GraphicsValues original = new GraphicsValues(12, 0, 2, 2, true, true);
+        GraphicsValues applied = original.optimized(3);
+        assertEquals(3, applied.distance);
+        assertEquals(2, applied.particles);
+        assertEquals(0, applied.clouds);
+        assertEquals(0, applied.lighting);
+        assertFalse(applied.fancy);
+        assertFalse(applied.shadows);
+
+        GraphicsValues restored = applied.restoreUnchanged(original, applied);
+        assertEquals(original.distance, restored.distance);
+        assertEquals(original.particles, restored.particles);
+        assertEquals(original.clouds, restored.clouds);
+        assertEquals(original.lighting, restored.lighting);
+        assertEquals(original.fancy, restored.fancy);
+        assertEquals(original.shadows, restored.shadows);
+    }
+
+    @Test public void galaxyA12ProfileNeverRaisesAlreadyLowerSettings() {
+        GraphicsValues original = new GraphicsValues(2, 2, 0, 0, false, false);
+        GraphicsValues applied = original.optimized(3);
+        assertEquals(2, applied.distance);
+        assertEquals(2, applied.particles);
+        assertEquals(0, applied.clouds);
+        assertEquals(0, applied.lighting);
+    }
+
+    @Test public void galaxyA12BackupRoundTripSupportsConditionalRestore() throws Exception {
+        Path path = Files.createTempDirectory("nexusfps-test").resolve("a12-backup.properties");
+        BackupStore store = new BackupStore(path);
+        GraphicsValues original = new GraphicsValues(10, 1, 2, 1, true, true);
+        GraphicsValues applied = original.optimized(3);
+        store.save(original, applied);
+        GraphicsValues[] loaded = store.load();
+        GraphicsValues restored = applied.restoreUnchanged(loaded[0], loaded[1]);
+        assertEquals(original.distance, restored.distance);
+        assertEquals(original.particles, restored.particles);
+        assertEquals(original.clouds, restored.clouds);
+        assertEquals(original.lighting, restored.lighting);
+        assertEquals(original.fancy, restored.fancy);
+        assertEquals(original.shadows, restored.shadows);
+    }
+
     @Test public void invalidProfileIsRejected() {
-        try { new GraphicsValues(8, 0, 2, 2, true, true).optimized(3); fail("Perfil inválido"); }
+        try { new GraphicsValues(8, 0, 2, 2, true, true).optimized(4); fail("Perfil inválido"); }
         catch (IllegalArgumentException expected) { }
     }
 

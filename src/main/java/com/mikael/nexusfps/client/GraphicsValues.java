@@ -2,6 +2,9 @@ package com.mikael.nexusfps.client;
 
 /** Valores gráficos vanilla, sem depender de classes do Minecraft. */
 public final class GraphicsValues {
+    private static final int BALANCED_DISTANCE = 6;
+    private static final int PERFORMANCE_DISTANCE = 4;
+
     public final int distance, particles, clouds, lighting;
     public final boolean fancy, shadows;
 
@@ -15,9 +18,18 @@ public final class GraphicsValues {
     }
 
     public GraphicsValues optimized(boolean strong) {
-        return new GraphicsValues(Math.min(distance, strong ? 5 : 8), Math.max(particles, strong ? 2 : 1),
+        return optimized(strong ? 1 : 0);
+    }
+
+    /** 0: equilibrado, 1: desempenho, 2: memória mínima. */
+    public GraphicsValues optimized(int profile) {
+        if (profile < 0 || profile > 2) throw new IllegalArgumentException("Perfil desconhecido");
+        boolean strong = profile != 0;
+        int maxDistance = profile == 2 ? 2 : (strong ? PERFORMANCE_DISTANCE : BALANCED_DISTANCE);
+        return new GraphicsValues(Math.min(distance, maxDistance),
+                Math.max(particles, strong ? 2 : 1),
                 strong ? 0 : Math.min(clouds, 1), Math.min(lighting, strong ? 0 : 1),
-                strong ? false : fancy, false);
+                false, false);
     }
 
     /** Restaura apenas valores ainda iguais aos aplicados pelo Nexus FPS. */

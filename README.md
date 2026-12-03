@@ -10,6 +10,8 @@ Na tela inicial, abra **Mods → Nexus FPS → Config**. Escolha **Equilibrado**
 
 As opções originais ficam guardadas em `config/nexusfps-client-backup.properties`, inclusive após reiniciar. Para trocar de perfil, primeiro use **Restaurar opções**. Se você mudar uma opção manualmente depois de aplicar o perfil, ela não será substituída na restauração, desde que seu valor seja diferente do aplicado pelo perfil. As mudanças afetam as opções globais do Minecraft, inclusive outros mundos e servidores.
 
+**Liberar FPS** é um controle opcional e independente dos perfis: ele desativa o VSync e remove o limite vanilla de quadros. Isso só ajuda se o VSync ou o limite forem o gargalo; pode causar tearing, aumentar o consumo e aquecer o aparelho. Use **Restaurar FPS** para recuperar as opções anteriores. O backup separado fica em `config/nexusfps-limit-backup.properties`. Valores alterados manualmente após a aplicação são preservados se forem diferentes dos que o mod aplicou. Como as opções do Minecraft são globais, isso afeta todos os mundos e servidores. Outros mods ou o launcher podem impor limites próprios.
+
 ## No servidor dedicado
 
 Ao iniciar, o mod limita a distância de chunks a **no máximo 8**; se a distância já for menor, mantém o valor original. Isso pode reduzir a carga de chunks, mas limita a área visível e pode alterar onde chunks e entidades permanecem ativos, incluindo fazendas. Não mexe em `server.properties` ou nos arquivos do mundo. Instalar só no cliente não otimiza o servidor remoto; o servidor precisa ter o mod instalado. O cliente não precisa tê-lo para entrar em um servidor com o mod.

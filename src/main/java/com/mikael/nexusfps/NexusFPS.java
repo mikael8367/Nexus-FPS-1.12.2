@@ -13,7 +13,7 @@ import org.apache.logging.log4j.Logger;
 public final class NexusFPS {
     public static final String MOD_ID = "nexusfps";
     public static final String NAME = "Nexus FPS";
-    public static final String VERSION = "0.5.0";
+    public static final String VERSION = "0.6.0";
     public static Logger LOGGER;
     private boolean serverOptimization;
     private int serverMaxViewDistance;

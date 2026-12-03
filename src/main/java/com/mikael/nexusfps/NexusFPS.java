@@ -32,10 +32,11 @@ public final class NexusFPS {
 
     @Mod.EventHandler
     public void serverStarted(FMLServerStartedEvent event) {
-        if (!event.getServer().isDedicatedServer() || !serverOptimization) return;
-        int original = event.getServer().getPlayerList().getViewDistance();
+        net.minecraft.server.MinecraftServer server = net.minecraftforge.fml.common.FMLCommonHandler.instance().getMinecraftServerInstance();
+        if (server == null || !server.isDedicatedServer() || !serverOptimization) return;
+        int original = server.getPlayerList().getViewDistance();
         int limited = Math.min(original, serverMaxViewDistance);
-        if (limited < original) event.getServer().getPlayerList().setViewDistance(limited);
+        if (limited < original) server.getPlayerList().setViewDistance(limited);
         LOGGER.info("Nexus FPS: distância do servidor {} -> {} chunks (temporária).", original, limited);
     }
 }

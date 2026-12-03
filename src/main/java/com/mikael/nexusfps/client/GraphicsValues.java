@@ -21,9 +21,14 @@ public final class GraphicsValues {
         return optimized(strong ? 1 : 0);
     }
 
-    /** 0: equilibrado, 1: desempenho, 2: memória mínima. */
+    /** 0: equilibrado, 1: desempenho, 2: memória mínima, 3: Galaxy A12/FPS. */
     public GraphicsValues optimized(int profile) {
-        if (profile < 0 || profile > 2) throw new IllegalArgumentException("Perfil desconhecido");
+        if (profile < 0 || profile > 3) throw new IllegalArgumentException("Perfil desconhecido");
+        if (profile == 3) {
+            // Valores vanilla de 1.12.2: distância, partículas, nuvens, AO, gráficos e sombras.
+            return new GraphicsValues(Math.min(distance, 3), Math.max(particles, 2), 0,
+                    0, false, false);
+        }
         boolean strong = profile != 0;
         int maxDistance = profile == 2 ? 2 : (strong ? PERFORMANCE_DISTANCE : BALANCED_DISTANCE);
         return new GraphicsValues(Math.min(distance, maxDistance),

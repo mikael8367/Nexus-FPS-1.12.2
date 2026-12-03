@@ -12,6 +12,11 @@ As opções originais ficam guardadas em `config/nexusfps-client-backup.properti
 
 **Liberar FPS** é um controle opcional e independente dos perfis: ele desativa o VSync e remove o limite vanilla de quadros. Isso só ajuda se o VSync ou o limite forem o gargalo; pode causar tearing, aumentar o consumo e aquecer o aparelho. Use **Restaurar FPS** para recuperar as opções anteriores. O backup separado fica em `config/nexusfps-limit-backup.properties`. Valores alterados manualmente após a aplicação são preservados se forem diferentes dos que o mod aplicou. Como as opções do Minecraft são globais, isso afeta todos os mundos e servidores. Outros mods ou o launcher podem impor limites próprios.
 
+## Opções extras do cliente
+
+- **Mipmap de texturas:** opcionalmente desliga mipmaps e guarda o valor anterior em backup separado. Restaurar preserva mudanças manuais. A recarga de recursos pode causar uma pausa; as texturas podem ficar mais serrilhadas e o desempenho pode melhorar, piorar ou não mudar. Mods gráficos não foram testados.
+- **Animais distantes:** opção desligada por padrão. Quando ativada, deixa de desenhar alguns animais passivos vanilla a mais de 48 blocos da câmera, exceto os montados ou com passageiros. Eles continuam existindo, mas não ficam visíveis; não afeta jogadores nem monstros. É possível reativar a visualização na mesma tela. O ganho depende da cena.
+
 ## No servidor dedicado
 
 Ao iniciar, o mod limita a distância de chunks a **no máximo 8**; se a distância já for menor, mantém o valor original. Isso pode reduzir a carga de chunks, mas limita a área visível e pode alterar onde chunks e entidades permanecem ativos, incluindo fazendas. Não mexe em `server.properties` ou nos arquivos do mundo. Instalar só no cliente não otimiza o servidor remoto; o servidor precisa ter o mod instalado. O cliente não precisa tê-lo para entrar em um servidor com o mod.

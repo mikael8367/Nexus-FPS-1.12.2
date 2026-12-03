@@ -11,7 +11,7 @@ buildscript {
 apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'eclipse'
 
-version = '0.1.0'
+version = '0.2.0'
 group = 'com.mikael.nexusfps'
 archivesBaseName = 'nexusfps'
 sourceCompatibility = targetCompatibility = '1.8'
@@ -24,8 +24,11 @@ minecraft {
     }
 }
 
+repositories { mavenCentral() }
+
 dependencies {
     minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
+    testImplementation 'junit:junit:4.13.2'
 }
 
 processResources {

@@ -12,6 +12,7 @@ public final class DraconicShaderStartupHandler {
     @SubscribeEvent public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END || attempted) return;
         attempted = true;
+        // The UI reads the result so a saved opt-in is never silently presented as applied.
         DraconicShaderConfig.applySavedState();
     }
 }

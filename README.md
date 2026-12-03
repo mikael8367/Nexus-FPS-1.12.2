@@ -6,7 +6,7 @@ Mod para **Minecraft 1.12.2 com Forge 14.23.5.2860**, para cliente e servidor de
 
 ## No jogo
 
-Na tela inicial, abra **Mods → Nexus FPS → Config**. Escolha **Equilibrado** ou **Mais desempenho**. Os perfis reduzem distância de renderização, partículas, nuvens, iluminação suave e sombras; o mais forte também usa gráficos rápidos. Eles não aumentam uma distância que já estava menor. O jogo pode travar brevemente ao reconstruir renderizações.
+Na tela inicial, abra **Mods → Nexus FPS → Config**. Escolha **Equilibrado** (até 6 chunks), **Mais desempenho** (até 4 chunks) ou **Memória mínima** (até 2 chunks). Os perfis reduzem distância de renderização e efeitos gráficos; todos usam gráficos rápidos e desativam sombras de entidades. Eles não aumentam uma distância que já estava menor. A menor distância pode aliviar a memória e o trabalho com chunks no cliente, mas diminui bastante o horizonte visível; o resultado varia conforme o mundo, os outros mods e o aparelho. O mod não altera a quantidade de RAM reservada pelo launcher. O jogo pode travar brevemente ao reconstruir renderizações.
 
 As opções originais ficam guardadas em `config/nexusfps-client-backup.properties`, inclusive após reiniciar. Para trocar de perfil, primeiro use **Restaurar opções**. Se você mudar uma opção manualmente depois de aplicar o perfil, ela não será substituída na restauração, desde que seu valor seja diferente do aplicado pelo perfil. As mudanças afetam as opções globais do Minecraft, inclusive outros mundos e servidores.
 

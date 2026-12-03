@@ -21,15 +21,17 @@ public final class ProfileScreen extends GuiScreen {
         int x = width / 2 - 100, y = height / 4 + 15;
         buttonList.add(new GuiButton(0, x, y, 200, 20, "Equilibrado"));
         buttonList.add(new GuiButton(1, x, y + 24, 200, 20, "Mais desempenho"));
-        buttonList.add(new GuiButton(2, x, y + 48, 200, 20, "Restaurar opções"));
-        buttonList.add(new GuiButton(3, x, y + 82, 200, 20, "Voltar"));
+        buttonList.add(new GuiButton(4, x, y + 48, 200, 20, "Memória mínima (2 chunks)"));
+        buttonList.add(new GuiButton(2, x, y + 72, 200, 20, "Restaurar opções"));
+        buttonList.add(new GuiButton(3, x, y + 100, 200, 20, "Voltar"));
         updateButtons();
     }
     private void updateButtons() {
         boolean backup = store.exists();
-        buttonList.get(0).enabled = !backup;
-        buttonList.get(1).enabled = !backup;
-        buttonList.get(2).enabled = backup;
+        for (GuiButton button : buttonList) {
+            if (button.id == 0 || button.id == 1 || button.id == 4) button.enabled = !backup;
+            if (button.id == 2) button.enabled = backup;
+        }
     }
     private GraphicsValues readSettings() {
         GameSettings s = mc.gameSettings;
@@ -44,16 +46,16 @@ public final class ProfileScreen extends GuiScreen {
         s.ambientOcclusion = v.lighting;
         s.fancyGraphics = v.fancy;
         s.entityShadows = v.shadows;
-        s.saveOptions(); // O vanilla também envia as opções ao servidor quando há conexão.
+        s.saveOptions();
         if (rebuild && mc.world != null && mc.renderGlobal != null) mc.renderGlobal.loadRenderers();
     }
     @Override protected void actionPerformed(GuiButton button) throws IOException {
         if (!button.enabled) return;
         try {
             if (button.id == 3) { mc.displayGuiScreen(parent); return; }
-            if (button.id == 0 || button.id == 1) {
+            if (button.id == 0 || button.id == 1 || button.id == 4) {
                 GraphicsValues original = readSettings();
-                GraphicsValues optimized = original.optimized(button.id == 1);
+                GraphicsValues optimized = original.optimized(button.id == 4 ? 2 : button.id);
                 store.save(original, optimized);
                 applySettings(optimized);
                 message = "Perfil aplicado. As opções anteriores foram salvas.";
